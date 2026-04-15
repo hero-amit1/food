@@ -1,29 +1,40 @@
-import React, { useState } from 'react'
-import Itemlist from './Itemlist';
+import Itemlist from "./Itemlist";
 
 const ResCategory = ({ data, showItems, setShowIndex }) => {
-  const handlerClick = () => {
-    console.log("clicked");
-    // setShowItems(!showItems);
-    setShowIndex()
+  const handleClick = () => {
+    setShowIndex();
   };
 
   return (
-    <div>
-      {/* Header */}
-      <div className="w-full my-6 bg-gray-100 shadow-lg p-4">
+    <div className="my-4">
+
+      {/* Accordion Header */}
+      <div className="bg-white shadow-md rounded-xl p-4 cursor-pointer transition hover:shadow-lg">
+
         <div
-          className="flex justify-between cursor-pointer"
-          onClick={handlerClick}
+          className="flex justify-between items-center"
+          onClick={handleClick}
         >
-          <span className="text-lg">
-            {data.title} &nbsp;({data.itemCards.length})
+          <span className="text-lg font-semibold text-gray-800">
+            {data?.title} ({data?.itemCards?.length || 0})
           </span>
-          <span>🔽</span>
+
+          <span
+            className={`text-xl transition-transform duration-300 ${
+              showItems ? "rotate-180" : ""
+            }`}
+          >
+            🔽
+          </span>
         </div>
-        {showItems && <Itemlist items={data.itemCards} />}
+
+        {/* Accordion Body */}
+        {showItems && (
+          <div className="mt-4 border-t pt-4">
+            <Itemlist items={data?.itemCards || []} />
+          </div>
+        )}
       </div>
-      {/* Body */}
     </div>
   );
 };
